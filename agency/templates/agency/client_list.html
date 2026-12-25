@@ -1,0 +1,14 @@
+{% extends 'agency/base.html' %}
+{% block content %}
+<h2>Клиенты</h2>
+<p>Общая выручка: {{ total }} руб.</p>
+<a href="{% url 'client_create' %}">Добавить клиента</a>
+<ul>
+{% for c in clients %}
+    <li>{{ c.name }} — {{ c.phone }}
+        <a href="{% url 'client_edit' c.pk %}">Редактировать</a>
+        <a href="{% url 'client_delete' c.pk %}">Удалить</a>
+    </li>
+{% empty %}<li>Нет клиентов</li>{% endfor %}
+</ul>
+{% endblock %}

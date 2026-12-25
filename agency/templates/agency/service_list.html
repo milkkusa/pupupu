@@ -1,0 +1,13 @@
+{% extends 'agency/base.html' %}
+{% block content %}
+<h2>Услуги</h2>
+<a href="{% url 'service_create' %}">+ Услуга</a>
+<ul>
+{% for s in services %}
+    <li>{{ s.client.name }} — {{ s.title }} — {{ s.price }} руб. {% if s.is_paid %}(оплачено){% endif %}
+        <a href="{% url 'service_edit' s.pk %}">✏️</a>
+        <a href="{% url 'service_delete' s.pk %}">🗑️</a>
+    </li>
+{% empty %}<li>Нет услуг</li>{% endfor %}
+</ul>
+{% endblock %}
